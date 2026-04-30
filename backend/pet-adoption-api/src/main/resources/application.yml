@@ -1,0 +1,59 @@
+# 宠物救助领养平台 - 服务端配置
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: pet-adoption-api
+
+  # 数据源配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/pet_adoption?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:sunhui}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update  # 开发环境自动更新表结构，生产环境应改为validate或none
+    show-sql: ${JPA_SHOW_SQL:true}  # 显示SQL语句，生产环境建议设为false
+    open-in-view: false # 关闭Open Session in View避免N+1查询
+    properties:
+      hibernate:
+        format_sql: true  # 格式化SQL
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB      # 单个文件最大10MB
+      max-request-size: 50MB   # 请求最大50MB
+      file-size-threshold: 2MB # 文件大小阈值
+
+# 文件上传路径配置
+file:
+  upload-path: ${FILE_UPLOAD_PATH:./uploads}
+  access-path: /images
+
+# JWT配置
+jwt:
+  secret: pet-adoption-platform-jwt-secret-key-2024-sunhui
+  expiration: 86400000  # 24小时（毫秒）
+  header: Authorization
+  prefix: Bearer
+
+# 应用配置
+app:
+  name: 宠物救助领养平台
+  version: 1.0.0
+  description: 流浪猫狗救援救助管理平台

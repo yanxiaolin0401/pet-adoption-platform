@@ -1,0 +1,17 @@
+{
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "java.compile.nullAnalysis.mode": "automatic",
+    "gitlens.ai.exclude.files": {
+        "**/.planning/**": true,
+        "**/STATE.md **": true,
+        "**/PROJECT.md **": true,
+        "**/.claude/**": true
+    },
+  "chatgpt.apiBase": "https://codex.ysaikeji.cn/v1",
+  "chatgpt.config": {
+    "preferred_auth_method":"apikey",
+    "model":"gpt-5.3-codex",
+    "model_reasoning_effort":"high",
+    "wire_api":"responses"
+  }
+}

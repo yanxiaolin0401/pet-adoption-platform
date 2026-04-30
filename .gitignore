@@ -1,0 +1,20 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*.log
+
+# Backend build/runtime
+backend/pet-adoption-api/target/
+backend/pet-adoption-api/.mvn-home/
+backend/pet-adoption-api/.m2/
+backend/pet-adoption-api/uploads/
+*.log
+
+# Frontend build/runtime
+frontend/pet-adoption-web/node_modules/
+frontend/pet-adoption-web/dist/
+
+# Optional local env files
+.env
+.env.*
