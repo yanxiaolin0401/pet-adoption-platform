@@ -3,6 +3,7 @@
 Thumbs.db
 .idea/
 .vscode/*.log
+.claude/
 
 # Backend build/runtime
 backend/pet-adoption-api/target/

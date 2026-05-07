@@ -1,5 +1,5 @@
 -- 宠物救助领养平台 - 种子数据脚本
--- 执行方式: mysql -u root -p pet_adoption < docs/seed_data.sql
+-- 执行方式: mysql -u root -p pet_adoption < data/seed_data.sql
 
 SET NAMES utf8mb4;
 SET CHARACTER SET utf8mb4;

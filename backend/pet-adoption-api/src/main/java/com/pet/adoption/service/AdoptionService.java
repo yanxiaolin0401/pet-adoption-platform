@@ -24,6 +24,8 @@ public interface AdoptionService {
 
     Page<AdoptionDTO> getPendingApplications(Pageable pageable);
 
+    Page<AdoptionDTO> getApplicationsByStatus(ApplicationStatus status, Pageable pageable);
+
     Page<AdoptionDTO> getAllApplications(Pageable pageable);
 
     AdoptionDTO approve(Long applicationId, Long reviewerId, AdoptionReviewDTO dto);

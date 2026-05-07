@@ -105,6 +105,12 @@ public class AdoptionServiceImpl implements AdoptionService {
     }
 
     @Override
+    public Page<AdoptionDTO> getApplicationsByStatus(ApplicationStatus status, Pageable pageable) {
+        return adoptionRepository.findByApplicationStatus(status, pageable)
+                .map(this::toDTO);
+    }
+
+    @Override
     public Page<AdoptionDTO> getAllApplications(Pageable pageable) {
         return adoptionRepository.findAllWithPetAndApplicant(pageable)
                 .map(this::toDTO);
@@ -121,7 +127,9 @@ public class AdoptionServiceImpl implements AdoptionService {
         }
 
         Pet pet = application.getPet();
-        if (pet.getAdoptionStatus() != Pet.AdoptionStatus.AVAILABLE) {
+        // 宠物状态应该是PENDING（有待审核申请）或AVAILABLE（可领养）
+        if (pet.getAdoptionStatus() != Pet.AdoptionStatus.PENDING
+                && pet.getAdoptionStatus() != Pet.AdoptionStatus.AVAILABLE) {
             throw new BusinessException("Pet has been adopted or is unavailable");
         }
 

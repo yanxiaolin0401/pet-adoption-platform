@@ -184,8 +184,14 @@ public class AdoptionController {
             PageRequest pageable = PageRequest.of(page - 1, size, Sort.by(Sort.Direction.DESC, "createdAt"));
             Page<AdoptionDTO> pageResult;
 
-            if ("PENDING".equals(status)) {
-                pageResult = adoptionService.getPendingApplications(pageable);
+            if (status != null && !status.isEmpty()) {
+                try {
+                    ApplicationStatus appStatus = ApplicationStatus.valueOf(status);
+                    pageResult = adoptionService.getApplicationsByStatus(appStatus, pageable);
+                } catch (IllegalArgumentException e) {
+                    // 无效状态，返回全部
+                    pageResult = adoptionService.getAllApplications(pageable);
+                }
             } else {
                 pageResult = adoptionService.getAllApplications(pageable);
             }

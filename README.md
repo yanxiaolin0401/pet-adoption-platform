@@ -103,6 +103,10 @@ pet-adoption-platform/
 |   ├── issues.md                         # 问题记录
 |   ├── plan.md                           # 开发计划
 |   └── development_log.md                # 开发日志
+├── data/                             # 数据目录
+|   ├── database.sql                  # 数据库脚本
+|   ├── reset_pets.sql                  # 宠物数据重置脚本
+|   ├── seed_data_1.sql                  # 种子数据脚本
 ├── pet_pictures/                     # 宠物图片资源（示例）
 ├── pet-images/                       # 宠物图片资源（示例）
 ├── check-env.bat                     # 环境检测脚本
@@ -160,6 +164,33 @@ check-env.bat
 
 详细环境配置请参考 [deployment](docs/deployment.md)
 
+### 数据批量导入
+
+```bash
+cd <path_to_project>/pet-adoption-platform
+
+# 导入数据库脚本
+mysql -u root -p --default-character-set=utf8mb4 < data/database.sql
+
+# 导入种子数据脚本
+mysql -u root -p --default-character-set=utf8mb4 pet_adoption < data/seed_data_1.sql
+
+# 导入宠物数据脚本
+mysql -u root -p --default-character-set=utf8mb4 pet_adoption < data/reset_pets.sql
+```
+
+#### 数据库MySQL密码参数修改
+
+**文件位置**：`backend/pet-adoption-api/src/main/resources/application.yml`
+
+```yaml
+spring:
+  datasource:
+    url: jdbc:mysql://<你的MySQL主机名>:3306/pet_adoption?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+  username: ${DB_USERNAME:<你的MySQL用户名>}
+  password: ${DB_PASSWORD:<你的MySQL密码>}
+```
+
 ### 后端启动
 
 ```bash
@@ -205,11 +236,11 @@ start-frontend.bat   # Windows
 
 ### 默认管理员信息
 
-| 项目           | 值                      |
-| -------------- | ----------------------- |
-| 管理员认证密钥 | `admin2024`             |
-| 默认管理员账号 | `manager1` / `manager2` |
-| 默认管理员密码 | `123456`                |
+| 项目               | 值                      |
+| ------------------ | ----------------------- |
+| 默认管理员认证密钥 | `admin2024`             |
+| 默认管理员账号     | `manager1` / `manager2` |
+| 默认管理员密码     | `123456`                |
 
 ### 忘记密码解决方法
 

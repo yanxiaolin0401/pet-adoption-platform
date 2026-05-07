@@ -1,11 +1,11 @@
 -- 宠物救助领养平台 - 宠物数据重置脚本
--- 执行方式: mysql -u root -p pet_adoption < docs/reset_pets.sql
+-- 执行方式: mysql -u root -p pet_adoption < data/reset_pets.sql
 
 SET NAMES utf8mb4;
 SET CHARACTER SET utf8mb4;
 
 -- ============================================
--- 清空原有数据
+-- 清空原有数据，包括
 -- ============================================
 SET FOREIGN_KEY_CHECKS = 0;
 TRUNCATE TABLE adoption_applications;

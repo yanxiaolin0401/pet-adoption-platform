@@ -149,7 +149,7 @@ CREATE TABLE articles (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ======================================
--- carousels
+-- carousels 轮播图
 -- ======================================
 CREATE TABLE carousels (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -293,8 +293,14 @@ CREATE TABLE complaints (
 -- ======================================
 -- seed data
 -- ======================================
--- Default admin account:
+-- 插入默认用户账号
 -- username: admin
--- password_hash corresponds to plaintext: admin123
+-- password: 123456
 INSERT INTO users (username, password_hash, nickname, email, role, status)
-VALUES ('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', 'Administrator', 'admin@pet.com', 'ADMIN', 'ACTIVE');
+VALUES ('admin0', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', 'Administrator0', 'admin@pet.com', 'USER', 'ACTIVE');
+
+-- 插入默认管理员账号
+-- username: manager1
+-- password: 123456
+INSERT INTO users (username, password_hash, nickname, email, role, status)
+VALUES ('manager0', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', 'Manager0', 'manager1@pet.com', 'ADMIN', 'ACTIVE');
